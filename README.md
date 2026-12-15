@@ -32,3 +32,4 @@ streamlit run app_streamlit.py
 1. No terminal, dentro da pasta do projeto, execute:
    ```bash
    streamlit run app_streamlit.py
+O jogo desktop (main.py) exige instalar o Pygame separadamente com pip install pygame
