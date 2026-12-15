@@ -3,8 +3,6 @@
 # Reaproveita diretamente persistencia.py e grafico.py, sem alterar o jogo em Pygame.
 
 import os
-import subprocess
-import sys
 import streamlit as st
 
 from persistencia import GerenciadorHistorico
@@ -32,13 +30,10 @@ with st.sidebar:
     if st.button("🔄 Atualizar dados", use_container_width=True):
         st.rerun()
 
-    # Botão para abrir o jogo Pygame em uma janela separada (execução local)
-    if st.button("🎮 Jogar (Abrir Pygame)", use_container_width=True):
-        caminho_main = os.path.join(
-            os.path.dirname(os.path.abspath(__file__)), "main.py"
-        )
-        subprocess.Popen([sys.executable, caminho_main])
-        st.success("Jogo iniciado em outra janela! Ao terminar, clique em 'Atualizar dados'.")
+    st.info(
+        "O jogo em Pygame é executado localmente no computador (`python main.py`). "
+        "Este painel exibe as estatísticas registradas em `historico.json`."
+    )
 
     st.divider()
     st.subheader("Filtro de Rodadas")
@@ -47,8 +42,7 @@ with st.sidebar:
 if not partidas:
     st.info(
         "Nenhuma partida encontrada em `historico.json`. "
-        "Jogue pelo menos uma rodada clicando em **🎮 Jogar (Abrir Pygame)** "
-        "ou rodando `python main.py`, depois clique em **🔄 Atualizar dados**."
+        "Jogue pelo menos uma rodada localmente rodando `python main.py` e envie o arquivo atualizado."
     )
     st.stop()
 
